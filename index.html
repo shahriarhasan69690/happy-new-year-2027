@@ -101,6 +101,11 @@
       animation: specialPulse 2.4s infinite ease-in-out;
     }
 
+    .special-btn.invited {
+      border-color: rgba(255, 215, 0, 0.85);
+      box-shadow: 0 0 24px rgba(255, 215, 0, 0.65);
+    }
+
     @keyframes specialPulse {
       0%, 100% { box-shadow: 0 0 10px rgba(255, 77, 148, 0.25); }
       50% { box-shadow: 0 0 22px rgba(255, 215, 0, 0.55); }
@@ -206,7 +211,20 @@
     .special-sub {
       font-size: 12.5px;
       color: #cbd5e1;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .special-hint {
+      display: none;
+      font-size: 12.5px;
+      color: #fde68a;
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      line-height: 1.45;
     }
 
     .special-error {
@@ -291,23 +309,13 @@
       display: flex;
       gap: 8px;
       justify-content: center;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
 
     .quote-count {
       font-size: 11.5px;
       color: #94a3b8;
       margin-bottom: 8px;
-    }
-
-    .special-link-btn {
-      background: none;
-      border: none;
-      color: #94a3b8;
-      font-size: 12px;
-      font-family: inherit;
-      text-decoration: underline;
-      cursor: pointer;
     }
 
     .container {
@@ -435,6 +443,7 @@
       text-decoration: none;
     }
     .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-gold {
       background: linear-gradient(135deg, var(--gold), var(--amber));
       color: #111827;
@@ -724,37 +733,28 @@
     🔇 Sound Off
   </button>
 
-  <!-- Special Corner Modal (Password: Open) -->
+  <!-- Special Corner Modal (Encrypted Access Control) -->
   <div id="special-overlay" class="special-overlay" role="dialog" aria-modal="true" aria-labelledby="special-lock-heading">
     <div class="special-card">
       <div id="special-fx" class="special-fx"></div>
       <button id="special-close" class="special-close" type="button" aria-label="Close">&times;</button>
 
       <div class="special-content">
-        <!-- Step 0: Password Lock -->
+        <!-- Step 1: Private Access Lock -->
         <div id="special-step-lock">
-          <span class="special-badge">🔒 Private Corner</span>
-          <h2 id="special-lock-heading" class="special-title">Password Dao ✨</h2>
-          <p class="special-sub">Special wish ta dekhte exact password likhe unlock koro.</p>
+          <span id="special-lock-badge" class="special-badge">🔒 Private Corner</span>
+          <h2 id="special-lock-heading" class="special-title">Invited Only ✨</h2>
+          <p id="special-lock-sub" class="special-sub">Ei corner ta sudhu invited manushder jonno. Tomar personal secret code / answer dao.</p>
+          <div id="special-hint" class="special-hint"></div>
           <div id="special-pw-wrap" class="pw-wrap">
-            <input id="special-pass-input" class="input" type="password" maxlength="30" placeholder="Password likho..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
+            <input id="special-pass-input" class="input" type="password" maxlength="40" placeholder="Secret code / answer likho..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
             <button id="special-pw-toggle" class="pw-toggle" type="button" aria-label="Show password">👁️</button>
           </div>
           <div id="special-lock-error" class="special-error"></div>
           <button id="special-unlock-btn" class="btn btn-gold btn-full" type="button">🔓 Unlock</button>
         </div>
 
-        <!-- Step 1: Enter Name -->
-        <div id="special-step-input" style="display:none;">
-          <span class="special-badge">For Special People</span>
-          <h2 id="special-heading" class="special-title">Ekta Chhoto Wish ✨</h2>
-          <p class="special-sub">Prothome tomar naam likho, tarpor special wish ta dekho.</p>
-          <input id="special-name-input" class="input" type="text" maxlength="30" placeholder="Tomar naam likho..." />
-          <div id="special-error" class="special-error"></div>
-          <button id="special-open-btn" class="btn btn-gold btn-full" type="button">💌 Open My Wish</button>
-        </div>
-
-        <!-- Step 2: Animated Quote & Wish -->
+        <!-- Step 2: Unlocked Personal Wish -->
         <div id="special-step-wish" style="display:none;">
           <span class="special-badge">Happy New Year 2027</span>
           <h2 id="special-greeting" class="special-title"></h2>
@@ -767,7 +767,6 @@
             <button id="special-next-btn" class="btn btn-gold btn-sm" type="button">Next Quote →</button>
             <button id="special-done-btn" class="btn btn-ghost btn-sm" type="button">Close</button>
           </div>
-          <button id="special-change-name" class="special-link-btn" type="button">Onno naam diye dekho</button>
         </div>
       </div>
     </div>
@@ -1175,7 +1174,6 @@
       const cdSecs = document.getElementById("cd-secs");
       const cdGrid = document.getElementById("countdown-grid");
       const nyBanner = document.getElementById("newyear-banner");
-      let autoNyInterval = null;
 
       function updateCountdown() {
         const diff = TARGET_DATE - Date.now();
@@ -1185,7 +1183,7 @@
           if (!isNewYearReached) {
             isNewYearReached = true;
             fireBarrage(6);
-            autoNyInterval = setInterval(() => {
+            setInterval(() => {
               launchFirework(vw * (0.15 + Math.random() * 0.7), vh * (0.15 + Math.random() * 0.45), 48);
             }, 1300);
           }
@@ -1217,14 +1215,18 @@
         document.title = fromParam + " wishes you Happy New Year 2027! ✨";
       }
 
-      let currentShareUrl = window.location.href.split("#")[0];
+      // Public share link never includes ?key= so secret invite links don't leak
+      const publicBaseUrl = fromParam
+        ? basePageUrl() + "?from=" + encodeURIComponent(fromParam)
+        : basePageUrl();
+      let currentShareUrl = publicBaseUrl;
       let currentShareText = "🎉 Advance Happy New Year 2027! Open kore mystery gift box ar fireworks dekho: ";
 
       function syncShareLinks(customName) {
         const clean = (customName || "").trim();
         currentShareUrl = clean
           ? basePageUrl() + "?from=" + encodeURIComponent(clean)
-          : window.location.href.split("#")[0];
+          : publicBaseUrl;
         currentShareText = clean
           ? "🎉 " + clean + " tomake Happy New Year 2027 wish pathiyeche! Surprise ta open koro: "
           : "🎉 Happy New Year 2027! Open kore fireworks, gift box ar tomar mission dekho: ";
@@ -1349,14 +1351,12 @@
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, 1080, 1920);
 
-        // Glows
         const rGrad = ctx.createRadialGradient(540, 760, 60, 540, 760, 540);
         rGrad.addColorStop(0, t.glow);
         rGrad.addColorStop(1, "rgba(0,0,0,0)");
         ctx.fillStyle = rGrad;
         ctx.fillRect(0, 0, 1080, 1920);
 
-        // Stars
         for (let i = 0; i < 65; i++) {
           ctx.fillStyle = i % 2 === 0 ? "#ffffff" : t.accent;
           ctx.globalAlpha = Math.random() * 0.65 + 0.25;
@@ -1366,7 +1366,6 @@
         }
         ctx.globalAlpha = 1;
 
-        // Border Frame
         roundRectPath(ctx, 56, 56, 968, 1808, 46);
         ctx.strokeStyle = t.accent;
         ctx.globalAlpha = 0.45;
@@ -1374,7 +1373,6 @@
         ctx.stroke();
         ctx.globalAlpha = 1;
 
-        // Typography
         ctx.textAlign = "center";
         ctx.fillStyle = t.sub;
         ctx.font = "600 44px Poppins, Hind Siliguri, sans-serif";
@@ -1384,7 +1382,6 @@
         ctx.font = "800 220px Poppins, sans-serif";
         ctx.fillText("2027", 540, 780);
 
-        // Divider line
         ctx.strokeStyle = t.accent;
         ctx.lineWidth = 4;
         ctx.beginPath();
@@ -1392,7 +1389,6 @@
         ctx.lineTo(720, 860);
         ctx.stroke();
 
-        // Wish card box
         roundRectPath(ctx, 120, 960, 840, 360, 34);
         ctx.fillStyle = "rgba(255,255,255,0.08)";
         ctx.fill();
@@ -1404,7 +1400,6 @@
         ctx.font = "600 44px Poppins, Hind Siliguri, sans-serif";
         wrapCanvasText(ctx, "“" + wish + "”", 540, 1085, 740, 68);
 
-        // Sender
         ctx.fillStyle = t.sub;
         ctx.font = "400 34px Poppins, sans-serif";
         ctx.fillText("Wishes from", 540, 1480);
@@ -1502,7 +1497,6 @@
         const count = WHEEL_ITEMS.length;
         const sliceDeg = 360 / count;
         const targetIdx = Math.floor(Math.random() * count);
-        // Pointer is fixed at 270 deg (12 o'clock)
         const targetNorm = targetIdx * sliceDeg + 8 + Math.random() * (sliceDeg - 16);
         const desiredMod = (270 - targetNorm + 360) % 360;
         const currentMod = wheelRotation % 360;
@@ -1607,9 +1601,7 @@
         fireBarrage(1);
       });
 
-      /* ============ 10. SPECIAL PEOPLE CORNER (PASSWORD: Open) ============ */
-      const SPECIAL_PASSWORD = "Open";
-
+      /* ============ 10. SPECIAL PEOPLE CORNER (ACCESS CONTROL + AES-GCM) ============ */
       const SPECIAL_QUOTES = [
         "Kichu manush jibone ashe ar sob kichu shohoj, shundor ar shantimoy kore dey. Notun bochore tomar jonno onek shubhokamona! ✨",
         "2026 e ja ja kothin chilo, sob piche fele 2027 hok tomar jiboner shera bochor — ei dowa thaklo. 🌟",
@@ -1618,39 +1610,121 @@
         "Protita shokal tomar jonno notun asha niye ashuk ar protita raat hok nischintor. Happy New Year 2027! 🌙"
       ];
 
-      // Optional: Nirdisto kono name e alada wish dekhate chaile ekhane chhoto hater key diye add koro
-      const SPECIAL_CUSTOM = {
-        // "rafi": "Vai, 2027 e tor sob plan ar dream puron hok — always best wishes!"
-      };
+      // make-special.html diye generate kora encrypted object gulo ekhane paste koro:
+      const SPECIAL_PEOPLE = [
+        // Example paste slot — prottek friend er jonno 1 ta object comma diye add koro
+      ];
+
+      const enc = new TextEncoder();
+      const dec = new TextDecoder();
+
+      function hasWebCrypto() {
+        return !!(window.crypto && window.crypto.subtle);
+      }
+
+      function normSecret(str) {
+        return String(str || "").trim().toLowerCase().replace(/\s+/g, " ");
+      }
+
+      function bufToB64(buf) {
+        const bytes = new Uint8Array(buf);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+
+      function b64ToBuf(b64) {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+      }
+
+      async function sha256B64(text) {
+        const hash = await crypto.subtle.digest("SHA-256", enc.encode(text));
+        return bufToB64(hash);
+      }
+
+      async function deriveAesKey(secret, saltBytes, iterations) {
+        const baseKey = await crypto.subtle.importKey(
+          "raw",
+          enc.encode(secret),
+          "PBKDF2",
+          false,
+          ["deriveKey"]
+        );
+        return crypto.subtle.deriveKey(
+          {
+            name: "PBKDF2",
+            salt: saltBytes,
+            iterations: iterations || 100000,
+            hash: "SHA-256"
+          },
+          baseKey,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["decrypt"]
+        );
+      }
+
+      async function decryptPayload(entry, secret) {
+        const salt = b64ToBuf(entry.s);
+        const iv = b64ToBuf(entry.iv);
+        const ct = b64ToBuf(entry.ct);
+        const key = await deriveAesKey(secret, salt, entry.it || 100000);
+        const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, ct);
+        return JSON.parse(dec.decode(plainBuf));
+      }
 
       const specialBtn = document.getElementById("special-btn");
       const specialOverlay = document.getElementById("special-overlay");
       const specialClose = document.getElementById("special-close");
       const specialDoneBtn = document.getElementById("special-done-btn");
       const specialStepLock = document.getElementById("special-step-lock");
+      const specialLockBadge = document.getElementById("special-lock-badge");
+      const specialLockHeading = document.getElementById("special-lock-heading");
+      const specialLockSub = document.getElementById("special-lock-sub");
+      const specialHint = document.getElementById("special-hint");
       const specialPwWrap = document.getElementById("special-pw-wrap");
       const specialPassInput = document.getElementById("special-pass-input");
       const specialPwToggle = document.getElementById("special-pw-toggle");
       const specialLockError = document.getElementById("special-lock-error");
       const specialUnlockBtn = document.getElementById("special-unlock-btn");
-      const specialStepInput = document.getElementById("special-step-input");
       const specialStepWish = document.getElementById("special-step-wish");
-      const specialNameInput = document.getElementById("special-name-input");
-      const specialError = document.getElementById("special-error");
-      const specialOpenBtn = document.getElementById("special-open-btn");
       const specialGreeting = document.getElementById("special-greeting");
       const specialQuoteText = document.getElementById("special-quote-text");
       const specialQuoteCount = document.getElementById("special-quote-count");
       const specialGoodWish = document.getElementById("special-goodwish");
       const specialNextBtn = document.getElementById("special-next-btn");
-      const specialChangeName = document.getElementById("special-change-name");
       const specialFx = document.getElementById("special-fx");
 
+      const urlKey = normSecret(params.get("key") || "");
+      let matchedInvite = null;
       let activeQuotes = [];
       let quoteIndex = 0;
       let typeTimer = null;
       let sparkTimer = null;
       let currentVisitor = "";
+      let wrongAttempts = 0;
+      let lockUntil = 0;
+      let modalSession = 0;
+
+      async function findInvitedEntry() {
+        if (!urlKey || !hasWebCrypto()) return null;
+        for (const entry of SPECIAL_PEOPLE) {
+          if ((entry.mode === "key" || entry.mode === "key+pin") && entry.keyHash && entry.s) {
+            const h = await sha256B64(entry.s + "::key::" + urlKey);
+            if (h === entry.keyHash) return entry;
+          }
+        }
+        return null;
+      }
+
+      const invitedReady = findInvitedEntry().then((entry) => {
+        matchedInvite = entry;
+        if (entry) specialBtn.classList.add("invited");
+        return entry;
+      }).catch(() => null);
 
       function spawnSpecialSpark() {
         if (!specialOverlay.classList.contains("show")) return;
@@ -1698,79 +1772,165 @@
         specialQuoteCount.textContent = (quoteIndex + 1) + " / " + activeQuotes.length;
       }
 
-      function openSpecialModal() {
+      function showUnlockedWish(data) {
+        currentVisitor = String(data.name || "Friend").trim().slice(0, 30) || "Friend";
+        const list = [];
+        if (data.customQuote && String(data.customQuote).trim()) {
+          list.push(String(data.customQuote).trim());
+        }
+        if (data.includeDefaultQuotes !== false) {
+          list.push(...SPECIAL_QUOTES);
+        }
+        activeQuotes = list.length ? list : SPECIAL_QUOTES.slice();
+        quoteIndex = 0;
+
+        specialGreeting.textContent = "Dear " + currentVisitor + " ✨";
+        specialGoodWish.textContent = (data.goodWish && String(data.goodWish).trim())
+          ? String(data.goodWish).trim()
+          : "May 2027 bring peace, good health & bright days to you, " + currentVisitor + "!";
+
+        specialStepLock.style.display = "none";
+        specialStepWish.style.display = "block";
+
+        fireBarrage(2);
+        startSparks();
+        showCurrentQuote();
+      }
+
+      async function openSpecialModal() {
+        const mySession = ++modalSession;
         specialOverlay.classList.add("show");
         document.body.style.overflow = "hidden";
         specialLockError.textContent = "";
-        specialError.textContent = "";
         specialPassInput.value = "";
         specialPassInput.type = "password";
         specialPwToggle.textContent = "👁️";
         specialPwToggle.setAttribute("aria-label", "Show password");
-        specialStepLock.style.display = "block";
-        specialStepInput.style.display = "none";
         specialStepWish.style.display = "none";
+        specialStepLock.style.display = "none";
+        specialHint.style.display = "none";
+        specialUnlockBtn.disabled = false;
+
+        if (!hasWebCrypto()) {
+          specialLockBadge.textContent = "🔒 Private Corner";
+          specialLockHeading.textContent = "Secure Link Needed";
+          specialLockSub.textContent = "Ei secure feature ta HTTPS link (Render) ba localhost e open koro.";
+          specialPwWrap.style.display = "none";
+          specialUnlockBtn.style.display = "none";
+          specialStepLock.style.display = "block";
+          return;
+        }
+
+        await invitedReady;
+        if (mySession !== modalSession) return;
+
+        if (matchedInvite && matchedInvite.mode === "key") {
+          try {
+            const data = await decryptPayload(matchedInvite, "k:" + urlKey);
+            if (mySession !== modalSession) return;
+            showUnlockedWish(data);
+            return;
+          } catch (e) {
+            specialLockError.textContent = "Invite link ta verify kora jacche na.";
+          }
+        }
+
+        specialPwWrap.style.display = "block";
+        specialUnlockBtn.style.display = "inline-flex";
+
+        if (matchedInvite && matchedInvite.mode === "key+pin") {
+          specialLockBadge.textContent = "🔒 Private Invite";
+          specialLockHeading.textContent = "Welcome ✨";
+          specialLockSub.textContent = "Tomar personal wish dekhte nicher answer / PIN dao.";
+          specialPassInput.placeholder = "PIN / answer likho...";
+          specialUnlockBtn.textContent = "🔓 Unlock My Wish";
+          if (matchedInvite.hint) {
+            specialHint.textContent = "💡 " + matchedInvite.hint;
+            specialHint.style.display = "block";
+          }
+        } else {
+          specialLockBadge.textContent = "🔒 Private Corner";
+          specialLockHeading.textContent = "Invited Only ✨";
+          specialLockSub.textContent = "Ei corner ta sudhu invited manushder jonno. Tomar personal secret code / answer dao.";
+          specialPassInput.placeholder = "Secret code / answer likho...";
+          specialUnlockBtn.textContent = "🔓 Unlock";
+        }
+
+        specialStepLock.style.display = "block";
         setTimeout(() => specialPassInput.focus(), 120);
       }
 
       function closeSpecialModal() {
+        modalSession++;
         specialOverlay.classList.remove("show");
         document.body.style.overflow = "";
         clearInterval(typeTimer);
         stopSparks();
       }
 
-      function unlockSpecial() {
-        const entered = specialPassInput.value.trim();
+      async function unlockSpecial() {
+        if (Date.now() < lockUntil) {
+          const wait = Math.ceil((lockUntil - Date.now()) / 1000);
+          specialLockError.textContent = "Ektu por abar try koro (" + wait + "s).";
+          return;
+        }
+
+        const entered = normSecret(specialPassInput.value);
         if (!entered) {
-          specialLockError.textContent = "Age password dao!";
+          specialLockError.textContent = "Age secret code / answer dao!";
           specialPassInput.focus();
           return;
         }
-        if (entered !== SPECIAL_PASSWORD) {
-          specialLockError.textContent = "Vul password! Abar try koro.";
+
+        const mySession = modalSession;
+        specialLockError.textContent = "Checking...";
+        specialUnlockBtn.disabled = true;
+
+        let unlockedData = null;
+        try {
+          if (matchedInvite && matchedInvite.mode === "key+pin") {
+            unlockedData = await decryptPayload(matchedInvite, "kp:" + urlKey + "::" + entered);
+          } else {
+            for (const entry of SPECIAL_PEOPLE) {
+              if (entry.mode === "pin" && entry.pinCheck && entry.s) {
+                const h = await sha256B64(entry.s + "::pin::" + entered);
+                if (h === entry.pinCheck) {
+                  unlockedData = await decryptPayload(entry, entered);
+                  break;
+                }
+              }
+            }
+          }
+        } catch (e) {
+          unlockedData = null;
+        }
+
+        if (mySession !== modalSession) return;
+        specialUnlockBtn.disabled = false;
+
+        if (!unlockedData) {
+          wrongAttempts++;
+          if (wrongAttempts >= 5) {
+            lockUntil = Date.now() + 10000;
+            wrongAttempts = 0;
+            specialLockError.textContent = "Onekbar vul try hoyeche. 10s por abar try koro.";
+          } else {
+            specialLockError.textContent = "Vul code / answer! Ei corner ta sudhu invited manushder jonno.";
+          }
           specialPwWrap.classList.remove("pw-shake");
           void specialPwWrap.offsetWidth;
           specialPwWrap.classList.add("pw-shake");
           specialPassInput.focus();
           return;
         }
+
+        wrongAttempts = 0;
+        lockUntil = 0;
         specialLockError.textContent = "";
         specialPassInput.value = "";
         specialPassInput.type = "password";
         specialPwToggle.textContent = "👁️";
-        specialStepLock.style.display = "none";
-        specialStepInput.style.display = "block";
-        fireBarrage(1);
-        setTimeout(() => specialNameInput.focus(), 120);
-      }
-
-      function revealSpecialWish() {
-        const name = specialNameInput.value.trim().slice(0, 30);
-        if (!name) {
-          specialError.textContent = "Age tomar naam likho!";
-          specialNameInput.focus();
-          return;
-        }
-        specialError.textContent = "";
-        currentVisitor = name;
-
-        const key = name.toLowerCase();
-        activeQuotes = SPECIAL_CUSTOM[key]
-          ? [SPECIAL_CUSTOM[key]].concat(SPECIAL_QUOTES)
-          : SPECIAL_QUOTES.slice();
-        quoteIndex = 0;
-
-        specialGreeting.textContent = "Dear " + currentVisitor + " ✨";
-        specialGoodWish.textContent =
-          "May 2027 bring peace, good health & bright days to you, " + currentVisitor + "!";
-
-        specialStepInput.style.display = "none";
-        specialStepWish.style.display = "block";
-
-        fireBarrage(2);
-        startSparks();
-        showCurrentQuote();
+        showUnlockedWish(unlockedData);
       }
 
       specialBtn.addEventListener("click", openSpecialModal);
@@ -1795,25 +1955,11 @@
         if (e.key === "Enter") unlockSpecial();
       });
 
-      specialOpenBtn.addEventListener("click", revealSpecialWish);
-      specialNameInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") revealSpecialWish();
-      });
-
       specialNextBtn.addEventListener("click", () => {
         quoteIndex = (quoteIndex + 1) % activeQuotes.length;
         spawnSpecialSpark();
         spawnSpecialSpark();
         showCurrentQuote();
-      });
-
-      specialChangeName.addEventListener("click", () => {
-        clearInterval(typeTimer);
-        stopSparks();
-        specialNameInput.value = "";
-        specialStepWish.style.display = "none";
-        specialStepInput.style.display = "block";
-        specialNameInput.focus();
       });
     })();
   </script>
