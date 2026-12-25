@@ -70,11 +70,244 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
       backdrop-filter: blur(10px);
       display: flex;
       align-items: center;
       gap: 6px;
+    }
+
+    /* === Special People Corner === */
+    .special-btn {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 50;
+      background: linear-gradient(135deg, rgba(255, 77, 148, 0.28), rgba(255, 215, 0, 0.22));
+      border: 1px solid rgba(255, 215, 0, 0.5);
+      color: #fff5b8;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 0 16px rgba(255, 77, 148, 0.28);
+      animation: specialPulse 2.4s infinite ease-in-out;
+    }
+
+    @keyframes specialPulse {
+      0%, 100% { box-shadow: 0 0 10px rgba(255, 77, 148, 0.25); }
+      50% { box-shadow: 0 0 22px rgba(255, 215, 0, 0.55); }
+    }
+
+    .special-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 5, 17, 0.74);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .special-overlay.show {
+      display: flex;
+      animation: fadeOverlay 0.3s ease;
+    }
+
+    @keyframes fadeOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .special-card {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      max-height: calc(100vh - 36px);
+      overflow-y: auto;
+      background: linear-gradient(155deg, rgba(28, 16, 52, 0.96), rgba(9, 13, 36, 0.96));
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      border-radius: 24px;
+      padding: 36px 20px 22px;
+      text-align: center;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.6), 0 0 32px rgba(255, 77, 148, 0.2);
+      animation: popIn 0.35s ease;
+    }
+
+    .special-fx {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: 24px;
+      z-index: 0;
+    }
+
+    .s-spark {
+      position: absolute;
+      bottom: -24px;
+      font-size: 18px;
+      opacity: 0;
+      animation: riseSpark 3.8s ease-in forwards;
+    }
+
+    @keyframes riseSpark {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      15% { opacity: 0.9; }
+      100% { transform: translateY(-420px) scale(1.25); opacity: 0; }
+    }
+
+    .special-content { position: relative; z-index: 1; }
+
+    .special-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .special-badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #ff99c8;
+      border: 1px solid rgba(255, 153, 200, 0.4);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .special-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: #fff6c2;
+      margin-bottom: 6px;
+    }
+
+    .special-sub {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+
+    .special-error {
+      font-size: 12px;
+      color: #fda4af;
+      min-height: 18px;
+      margin-bottom: 6px;
+    }
+
+    .pw-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+    .pw-wrap .input {
+      margin-bottom: 0;
+      padding-right: 46px;
+    }
+    .pw-toggle {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #cbd5e1;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 4px;
+      line-height: 1;
+    }
+    .pw-shake {
+      animation: pwShake 0.35s ease;
+    }
+    @keyframes pwShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      50% { transform: translateX(7px); }
+      75% { transform: translateX(-5px); }
+    }
+
+    .quote-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 215, 0, 0.28);
+      border-radius: 16px;
+      padding: 16px 14px;
+      min-height: 118px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 12px 0;
+    }
+
+    .quote-text {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #f8fafc;
+      font-weight: 600;
+    }
+
+    .tw-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 15px;
+      background: #ffd700;
+      margin-left: 3px;
+      vertical-align: -2px;
+      animation: blinkCursor 0.75s steps(1) infinite;
+    }
+
+    @keyframes blinkCursor {
+      50% { opacity: 0; }
+    }
+
+    .special-goodwish {
+      font-size: 12.5px;
+      color: #fde68a;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .special-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .quote-count {
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+
+    .special-link-btn {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 12px;
+      font-family: inherit;
+      text-decoration: underline;
+      cursor: pointer;
     }
 
     .container {
@@ -483,9 +716,62 @@
 
   <canvas id="fx-canvas"></canvas>
 
+  <button id="special-btn" class="special-btn" type="button" aria-label="Special Wish">
+    ✨ Special
+  </button>
+
   <button id="music-btn" class="music-btn" type="button" aria-label="Toggle music">
     🔇 Sound Off
   </button>
+
+  <!-- Special Corner Modal (Password: Open) -->
+  <div id="special-overlay" class="special-overlay" role="dialog" aria-modal="true" aria-labelledby="special-lock-heading">
+    <div class="special-card">
+      <div id="special-fx" class="special-fx"></div>
+      <button id="special-close" class="special-close" type="button" aria-label="Close">&times;</button>
+
+      <div class="special-content">
+        <!-- Step 0: Password Lock -->
+        <div id="special-step-lock">
+          <span class="special-badge">🔒 Private Corner</span>
+          <h2 id="special-lock-heading" class="special-title">Password Dao ✨</h2>
+          <p class="special-sub">Special wish ta dekhte exact password likhe unlock koro.</p>
+          <div id="special-pw-wrap" class="pw-wrap">
+            <input id="special-pass-input" class="input" type="password" maxlength="30" placeholder="Password likho..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
+            <button id="special-pw-toggle" class="pw-toggle" type="button" aria-label="Show password">👁️</button>
+          </div>
+          <div id="special-lock-error" class="special-error"></div>
+          <button id="special-unlock-btn" class="btn btn-gold btn-full" type="button">🔓 Unlock</button>
+        </div>
+
+        <!-- Step 1: Enter Name -->
+        <div id="special-step-input" style="display:none;">
+          <span class="special-badge">For Special People</span>
+          <h2 id="special-heading" class="special-title">Ekta Chhoto Wish ✨</h2>
+          <p class="special-sub">Prothome tomar naam likho, tarpor special wish ta dekho.</p>
+          <input id="special-name-input" class="input" type="text" maxlength="30" placeholder="Tomar naam likho..." />
+          <div id="special-error" class="special-error"></div>
+          <button id="special-open-btn" class="btn btn-gold btn-full" type="button">💌 Open My Wish</button>
+        </div>
+
+        <!-- Step 2: Animated Quote & Wish -->
+        <div id="special-step-wish" style="display:none;">
+          <span class="special-badge">Happy New Year 2027</span>
+          <h2 id="special-greeting" class="special-title"></h2>
+          <div class="quote-box">
+            <p class="quote-text"><span id="special-quote-text"></span><span class="tw-cursor"></span></p>
+          </div>
+          <div id="special-quote-count" class="quote-count"></div>
+          <p id="special-goodwish" class="special-goodwish"></p>
+          <div class="special-actions">
+            <button id="special-next-btn" class="btn btn-gold btn-sm" type="button">Next Quote →</button>
+            <button id="special-done-btn" class="btn btn-ghost btn-sm" type="button">Close</button>
+          </div>
+          <button id="special-change-name" class="special-link-btn" type="button">Onno naam diye dekho</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <main class="container">
 
@@ -821,9 +1107,9 @@
       }
       animateFx();
 
-      // Tap anywhere to fire
+      // Tap anywhere to fire (excluding inputs, music button & special modal)
       document.addEventListener("pointerdown", (e) => {
-        if (e.target.closest("input, textarea, select")) return;
+        if (e.target.closest("input, textarea, select, #music-btn, #special-btn, #special-overlay")) return;
         launchFirework(e.clientX, e.clientY, 34);
         if (!userMuted && !musicPlaying) startMusic();
       });
@@ -1327,6 +1613,215 @@
         wishInput.value = "";
         showToast("Tomar note wall e pin hoyeche! 📌");
         fireBarrage(1);
+      });
+
+      /* ============ 10. SPECIAL PEOPLE CORNER (PASSWORD: Open) ============ */
+      const SPECIAL_PASSWORD = "Open";
+
+      const SPECIAL_QUOTES = [
+        "Kichu manush jibone ashe ar sob kichu shohoj, shundor ar shantimoy kore dey. Notun bochore tomar jonno onek shubhokamona! ✨",
+        "2026 e ja ja kothin chilo, sob piche fele 2027 hok tomar jiboner shera bochor — ei dowa thaklo. 🌟",
+        "Hasi ta jeno kokhono kome na, ar ja ja chao sob jeno aste aste tomar kache chole ashe. 💛",
+        "Valo thako, shustho thako, ar moner shanti niye notun shurur dike egiye jao. Good wishes always! 🤍",
+        "Protita shokal tomar jonno notun asha niye ashuk ar protita raat hok nischintor. Happy New Year 2027! 🌙"
+      ];
+
+      // Optional: Nirdisto kono name e alada wish dekhate chaile ekhane chhoto hater key diye add koro
+      const SPECIAL_CUSTOM = {
+        // "rafi": "Vai, 2027 e tor sob plan ar dream puron hok — always best wishes!"
+      };
+
+      const specialBtn = document.getElementById("special-btn");
+      const specialOverlay = document.getElementById("special-overlay");
+      const specialClose = document.getElementById("special-close");
+      const specialDoneBtn = document.getElementById("special-done-btn");
+      const specialStepLock = document.getElementById("special-step-lock");
+      const specialPwWrap = document.getElementById("special-pw-wrap");
+      const specialPassInput = document.getElementById("special-pass-input");
+      const specialPwToggle = document.getElementById("special-pw-toggle");
+      const specialLockError = document.getElementById("special-lock-error");
+      const specialUnlockBtn = document.getElementById("special-unlock-btn");
+      const specialStepInput = document.getElementById("special-step-input");
+      const specialStepWish = document.getElementById("special-step-wish");
+      const specialNameInput = document.getElementById("special-name-input");
+      const specialError = document.getElementById("special-error");
+      const specialOpenBtn = document.getElementById("special-open-btn");
+      const specialGreeting = document.getElementById("special-greeting");
+      const specialQuoteText = document.getElementById("special-quote-text");
+      const specialQuoteCount = document.getElementById("special-quote-count");
+      const specialGoodWish = document.getElementById("special-goodwish");
+      const specialNextBtn = document.getElementById("special-next-btn");
+      const specialChangeName = document.getElementById("special-change-name");
+      const specialFx = document.getElementById("special-fx");
+
+      let activeQuotes = [];
+      let quoteIndex = 0;
+      let typeTimer = null;
+      let sparkTimer = null;
+      let currentVisitor = "";
+
+      function spawnSpecialSpark() {
+        if (!specialOverlay.classList.contains("show")) return;
+        const emojis = ["✨", "💛", "🌟", "💫", "🤍", "🎉"];
+        const el = document.createElement("span");
+        el.className = "s-spark";
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = (8 + Math.random() * 84) + "%";
+        el.style.fontSize = (14 + Math.random() * 12) + "px";
+        el.style.animationDuration = (3 + Math.random() * 2) + "s";
+        specialFx.appendChild(el);
+        setTimeout(() => el.remove(), 5200);
+      }
+
+      function startSparks() {
+        stopSparks();
+        for (let i = 0; i < 4; i++) setTimeout(spawnSpecialSpark, i * 250);
+        sparkTimer = setInterval(spawnSpecialSpark, 650);
+      }
+
+      function stopSparks() {
+        clearInterval(sparkTimer);
+        sparkTimer = null;
+        specialFx.innerHTML = "";
+      }
+
+      function typeWriter(text) {
+        clearInterval(typeTimer);
+        specialQuoteText.textContent = "";
+        const chars = Array.from(text);
+        let i = 0;
+        typeTimer = setInterval(() => {
+          if (i >= chars.length) {
+            clearInterval(typeTimer);
+            typeTimer = null;
+            return;
+          }
+          specialQuoteText.textContent += chars[i];
+          i++;
+        }, 32);
+      }
+
+      function showCurrentQuote() {
+        typeWriter(activeQuotes[quoteIndex]);
+        specialQuoteCount.textContent = (quoteIndex + 1) + " / " + activeQuotes.length;
+      }
+
+      function openSpecialModal() {
+        specialOverlay.classList.add("show");
+        document.body.style.overflow = "hidden";
+        specialLockError.textContent = "";
+        specialError.textContent = "";
+        specialPassInput.value = "";
+        specialPassInput.type = "password";
+        specialPwToggle.textContent = "👁️";
+        specialPwToggle.setAttribute("aria-label", "Show password");
+        specialStepLock.style.display = "block";
+        specialStepInput.style.display = "none";
+        specialStepWish.style.display = "none";
+        setTimeout(() => specialPassInput.focus(), 120);
+      }
+
+      function closeSpecialModal() {
+        specialOverlay.classList.remove("show");
+        document.body.style.overflow = "";
+        clearInterval(typeTimer);
+        stopSparks();
+      }
+
+      function unlockSpecial() {
+        const entered = specialPassInput.value.trim();
+        if (!entered) {
+          specialLockError.textContent = "Age password dao!";
+          specialPassInput.focus();
+          return;
+        }
+        if (entered !== SPECIAL_PASSWORD) {
+          specialLockError.textContent = "Vul password! Abar try koro.";
+          specialPwWrap.classList.remove("pw-shake");
+          void specialPwWrap.offsetWidth;
+          specialPwWrap.classList.add("pw-shake");
+          specialPassInput.focus();
+          return;
+        }
+        specialLockError.textContent = "";
+        specialPassInput.value = "";
+        specialPassInput.type = "password";
+        specialPwToggle.textContent = "👁️";
+        specialStepLock.style.display = "none";
+        specialStepInput.style.display = "block";
+        fireBarrage(1);
+        setTimeout(() => specialNameInput.focus(), 120);
+      }
+
+      function revealSpecialWish() {
+        const name = specialNameInput.value.trim().slice(0, 30);
+        if (!name) {
+          specialError.textContent = "Age tomar naam likho!";
+          specialNameInput.focus();
+          return;
+        }
+        specialError.textContent = "";
+        currentVisitor = name;
+
+        const key = name.toLowerCase();
+        activeQuotes = SPECIAL_CUSTOM[key]
+          ? [SPECIAL_CUSTOM[key]].concat(SPECIAL_QUOTES)
+          : SPECIAL_QUOTES.slice();
+        quoteIndex = 0;
+
+        specialGreeting.textContent = "Dear " + currentVisitor + " ✨";
+        specialGoodWish.textContent =
+          "May 2027 bring peace, good health & bright days to you, " + currentVisitor + "!";
+
+        specialStepInput.style.display = "none";
+        specialStepWish.style.display = "block";
+
+        fireBarrage(2);
+        startSparks();
+        showCurrentQuote();
+      }
+
+      specialBtn.addEventListener("click", openSpecialModal);
+      specialClose.addEventListener("click", closeSpecialModal);
+      specialDoneBtn.addEventListener("click", closeSpecialModal);
+      specialOverlay.addEventListener("click", (e) => {
+        if (e.target === specialOverlay) closeSpecialModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && specialOverlay.classList.contains("show")) closeSpecialModal();
+      });
+
+      specialPwToggle.addEventListener("click", () => {
+        const isHidden = specialPassInput.type === "password";
+        specialPassInput.type = isHidden ? "text" : "password";
+        specialPwToggle.textContent = isHidden ? "🙈" : "👁️";
+        specialPwToggle.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+      });
+
+      specialUnlockBtn.addEventListener("click", unlockSpecial);
+      specialPassInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") unlockSpecial();
+      });
+
+      specialOpenBtn.addEventListener("click", revealSpecialWish);
+      specialNameInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") revealSpecialWish();
+      });
+
+      specialNextBtn.addEventListener("click", () => {
+        quoteIndex = (quoteIndex + 1) % activeQuotes.length;
+        spawnSpecialSpark();
+        spawnSpecialSpark();
+        showCurrentQuote();
+      });
+
+      specialChangeName.addEventListener("click", () => {
+        clearInterval(typeTimer);
+        stopSparks();
+        specialNameInput.value = "";
+        specialStepWish.style.display = "none";
+        specialStepInput.style.display = "block";
+        specialNameInput.focus();
       });
     })();
   </script>
