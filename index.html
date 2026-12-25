@@ -1118,50 +1118,36 @@
         fireBarrage(4);
       });
 
-      /* ============ 2. WEB AUDIO CHIME MUSIC ============ */
+      /* ============ 2. CUSTOM MP3 BACKGROUND MUSIC ============ */
       const musicBtn = document.getElementById("music-btn");
-      let audioCtx = null;
-      let musicTimer = null;
+      const bgm = new Audio("bgm.mp3");
+      bgm.loop = true;
+      bgm.preload = "auto";
+      bgm.volume = 0.5; // 0.1 (aste) theke 1.0 (full volume)
+
       let musicPlaying = false;
       let userMuted = false;
-      let noteIdx = 0;
-      const MELODY = [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46, 587.33, 523.25];
-
-      function playChime(freq) {
-        if (!audioCtx || audioCtx.state !== "running") return;
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(0.045, now + 0.04);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.7);
-      }
+      let isStarting = false;
 
       function startMusic() {
-        try {
-          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          if (audioCtx.state === "suspended") audioCtx.resume();
-          if (musicPlaying) return;
+        if (musicPlaying || isStarting) return;
+        isStarting = true;
+        bgm.play().then(() => {
+          isStarting = false;
+          if (userMuted) { bgm.pause(); return; }
           musicPlaying = true;
           musicBtn.textContent = "🔊 Sound On";
-          playChime(MELODY[noteIdx % MELODY.length]);
-          noteIdx++;
-          musicTimer = setInterval(() => {
-            playChime(MELODY[noteIdx % MELODY.length]);
-            noteIdx++;
-          }, 480);
-        } catch (e) {}
+        }).catch(() => {
+          musicPlaying = false;
+          isStarting = false;
+          musicBtn.textContent = "🔇 Sound Off";
+        });
       }
 
       function stopMusic() {
-        clearInterval(musicTimer);
+        bgm.pause();
         musicPlaying = false;
+        isStarting = false;
         musicBtn.textContent = "🔇 Sound Off";
       }
 
@@ -1174,6 +1160,12 @@
           userMuted = false;
           startMusic();
         }
+      });
+
+      // Mobile browser e click event music start er jonno beshi reliable
+      document.addEventListener("click", (e) => {
+        if (e.target.closest("input, textarea, select, #music-btn")) return;
+        if (!userMuted && !musicPlaying) startMusic();
       });
 
       /* ============ 3. COUNTDOWN TIMER ============ */
