@@ -49,6 +49,104 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    /* === Full-Screen Intro Splash Animation === */
+    body.intro-lock {
+      overflow: hidden;
+    }
+
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      transition: opacity 0.7s ease;
+    }
+
+    .intro-overlay.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .intro-overlay.hidden {
+      display: none;
+    }
+
+    #intro-video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000000;
+      display: block;
+    }
+
+    .intro-skip {
+      position: fixed;
+      top: 18px;
+      right: 16px;
+      z-index: 10000;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .intro-sound {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10000;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      color: #fff5b8;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      white-space: nowrap;
+    }
+
+    .intro-play-fallback {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10001;
+      display: none;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      color: #ffffff;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .intro-play-fallback.show {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     #fx-canvas {
       position: fixed;
       inset: 0;
@@ -721,7 +819,15 @@
     }
   </style>
 </head>
-<body>
+<body class="intro-lock">
+
+  <!-- Intro Video Overlay (plays first on page load) -->
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-label="Intro Animation">
+    <video id="intro-video" src="intro.mp4" autoplay muted playsinline webkit-playsinline preload="auto"></video>
+    <button id="intro-skip" class="intro-skip" type="button" aria-label="Skip intro">Skip ›</button>
+    <button id="intro-sound" class="intro-sound" type="button" aria-label="Toggle intro sound">🔇 Tap for Sound</button>
+    <button id="intro-play-fallback" class="intro-play-fallback" type="button" aria-label="Play intro">▶ Play Intro</button>
+  </div>
 
   <canvas id="fx-canvas"></canvas>
 
@@ -1106,17 +1212,6 @@
       }
       animateFx();
 
-      // Tap anywhere to fire (excluding inputs, music button & special modal)
-      document.addEventListener("pointerdown", (e) => {
-        if (e.target.closest("input, textarea, select, #music-btn, #special-btn, #special-overlay")) return;
-        launchFirework(e.clientX, e.clientY, 34);
-        if (!userMuted && !musicPlaying) startMusic();
-      });
-
-      document.getElementById("burst-btn").addEventListener("click", () => {
-        fireBarrage(4);
-      });
-
       /* ============ 2. CUSTOM MP3 BACKGROUND MUSIC ============ */
       const musicBtn = document.getElementById("music-btn");
       const bgm = new Audio("bgm.mp3");
@@ -1127,6 +1222,7 @@
       let musicPlaying = false;
       let userMuted = false;
       let isStarting = false;
+      let introActive = true;
 
       function startMusic() {
         if (musicPlaying || isStarting) return;
@@ -1161,11 +1257,143 @@
         }
       });
 
-      // On mobile browsers, click is more reliable for starting audio
-      document.addEventListener("click", (e) => {
-        if (e.target.closest("input, textarea, select, #music-btn")) return;
+      // Tap anywhere to fire (paused while intro animation is active)
+      document.addEventListener("pointerdown", (e) => {
+        if (introActive || e.target.closest("input, textarea, select, #music-btn, #special-btn, #special-overlay, #intro-overlay")) return;
+        launchFirework(e.clientX, e.clientY, 34);
         if (!userMuted && !musicPlaying) startMusic();
       });
+
+      // On mobile browsers, click is more reliable for starting audio
+      document.addEventListener("click", (e) => {
+        if (introActive || e.target.closest("input, textarea, select, #music-btn, #intro-overlay")) return;
+        if (!userMuted && !musicPlaying) startMusic();
+      });
+
+      document.getElementById("burst-btn").addEventListener("click", () => {
+        fireBarrage(4);
+      });
+
+      /* ============ 0. INTRO SPLASH ANIMATION ============ */
+      const introOverlay = document.getElementById("intro-overlay");
+      const introVideo = document.getElementById("intro-video");
+      const introSkipBtn = document.getElementById("intro-skip");
+      const introSoundBtn = document.getElementById("intro-sound");
+      const introPlayFallback = document.getElementById("intro-play-fallback");
+
+      let introStarted = false;
+      let introSoundEnabled = false;
+      let introFallbackTimer = null;
+      let introMaxTimer = null;
+
+      function finishIntro(fromUserGesture) {
+        if (!introActive) return;
+        introActive = false;
+        clearTimeout(introFallbackTimer);
+        clearTimeout(introMaxTimer);
+
+        try {
+          introVideo.pause();
+        } catch (e) {}
+
+        document.body.classList.remove("intro-lock");
+        introOverlay.classList.add("fade-out");
+        fireBarrage(2);
+
+        if ((fromUserGesture || introSoundEnabled) && !userMuted && !musicPlaying) {
+          startMusic();
+        }
+
+        setTimeout(() => {
+          introOverlay.classList.add("hidden");
+          introVideo.removeAttribute("src");
+          try { introVideo.load(); } catch (e) {}
+        }, 720);
+      }
+
+      function enableIntroSound() {
+        introSoundEnabled = true;
+        introVideo.muted = false;
+        introVideo.volume = 1;
+        introSoundBtn.textContent = "🔊 Sound On";
+        introVideo.play().catch(() => {});
+      }
+
+      function toggleIntroSound() {
+        if (introVideo.muted) {
+          enableIntroSound();
+        } else {
+          introSoundEnabled = false;
+          introVideo.muted = true;
+          introSoundBtn.textContent = "🔇 Tap for Sound";
+        }
+      }
+
+      introSoundBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleIntroSound();
+      });
+
+      introVideo.addEventListener("click", () => {
+        if (introVideo.muted) enableIntroSound();
+      });
+
+      introSkipBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        finishIntro(true);
+      });
+
+      introPlayFallback.addEventListener("click", (e) => {
+        e.stopPropagation();
+        introPlayFallback.classList.remove("show");
+        enableIntroSound();
+        introVideo.play().then(() => {
+          introStarted = true;
+          clearTimeout(introFallbackTimer);
+        }).catch(() => {
+          finishIntro(true);
+        });
+      });
+
+      introVideo.addEventListener("playing", () => {
+        introStarted = true;
+        introPlayFallback.classList.remove("show");
+        clearTimeout(introFallbackTimer);
+        clearTimeout(introMaxTimer);
+        const remainingMs = (isFinite(introVideo.duration) && introVideo.duration > 0)
+          ? Math.max(1500, ((introVideo.duration - introVideo.currentTime) * 1000) + 2000)
+          : 10000;
+        introMaxTimer = setTimeout(() => finishIntro(false), remainingMs);
+      });
+
+      introVideo.addEventListener("ended", () => {
+        finishIntro(false);
+      });
+
+      introVideo.addEventListener("error", () => {
+        finishIntro(false);
+      });
+
+      // Guarantee muted autoplay on mobile browsers
+      introVideo.muted = true;
+      introVideo.playsInline = true;
+
+      const playAttempt = introVideo.play();
+      if (playAttempt && typeof playAttempt.catch === "function") {
+        playAttempt.catch(() => {
+          if (introActive) {
+            introPlayFallback.classList.add("show");
+            introSoundBtn.style.display = "none";
+          }
+        });
+      }
+
+      // Safety fallback if the video doesn't start within 6s
+      introFallbackTimer = setTimeout(() => {
+        if (introActive && !introStarted) {
+          finishIntro(false);
+        }
+      }, 6000);
 
       /* ============ 3. COUNTDOWN TIMER ============ */
       const cdDays = document.getElementById("cd-days");
