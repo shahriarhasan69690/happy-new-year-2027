@@ -870,7 +870,7 @@
           <div id="special-quote-count" class="quote-count"></div>
           <p id="special-goodwish" class="special-goodwish"></p>
           <div class="special-actions">
-            <button id="special-next-btn" class="btn btn-gold btn-sm" type="button">Next Quote →</button>
+            <button id="special-next-btn" class="btn btn-gold btn-sm" type="button">Next</button>
             <button id="special-done-btn" class="btn btn-ghost btn-sm" type="button">Close</button>
           </div>
         </div>
@@ -1831,11 +1831,11 @@
 
       /* ============ 10. SPECIAL PEOPLE CORNER (ACCESS CONTROL + AES-GCM) ============ */
       const SPECIAL_QUOTES = [
-        "Kichu manush jibone ashe ar sob kichu shohoj, shundor ar shantimoy kore dey. Notun bochore tomar jonno onek shubhokamona! ✨",
-        "2026 e ja ja kothin chilo, sob piche fele 2027 hok tomar jiboner shera bochor — ei dowa thaklo. 🌟",
-        "Hasi ta jeno kokhono kome na, ar ja ja chao sob jeno aste aste tomar kache chole ashe. 💛",
-        "Valo thako, shustho thako, ar moner shanti niye notun shurur dike egiye jao. Good wishes always! 🤍",
-        "Protita shokal tomar jonno notun asha niye ashuk ar protita raat hok nischintor. Happy New Year 2027! 🌙"
+        "কিছু মানুষ জীবনে আসে আর সব কিছু সহজ, সুন্দর আর শান্তিময় করে দেয়। নতুন বছরে তোমার জন্য অনেক শুভকামনা! ✨",
+        "২০২৬-এ যা যা কঠিন ছিল, সব পিছে ফেলে ২০২৭ হোক তোমার জীবনের সেরা বছর — এই দোয়া থাকল। 🌟",
+        "হাসিটা যেন কখনো কমে না, আর যা যা চাও সব যেন আস্তে আস্তে তোমার কাছে চলে আসে। 💛",
+        "ভালো থাকো, সুস্থ থাকো, আর মনের শান্তি নিয়ে নতুন শুরুর দিকে এগিয়ে যাও। Good wishes always! 🤍",
+        "প্রতিটা সকাল তোমার জন্য নতুন আশা নিয়ে আসুক আর প্রতিটা রাত হোক নিশ্চিন্তের। Happy New Year 2027! 🌙"
       ];
 
       // make-special.html diye generate kora encrypted object gulo ekhane paste koro:
@@ -1996,10 +1996,18 @@
         specialFx.innerHTML = "";
       }
 
+      function splitGraphemes(text) {
+        if (window.Intl && Intl.Segmenter) {
+          const seg = new Intl.Segmenter("bn", { granularity: "grapheme" });
+          return Array.from(seg.segment(text), (s) => s.segment);
+        }
+        return Array.from(text);
+      }
+
       function typeWriter(text) {
         clearInterval(typeTimer);
         specialQuoteText.textContent = "";
-        const chars = Array.from(text);
+        const chars = splitGraphemes(text);
         let i = 0;
         typeTimer = setInterval(() => {
           if (i >= chars.length) {
@@ -2009,7 +2017,7 @@
           }
           specialQuoteText.textContent += chars[i];
           i++;
-        }, 32);
+        }, 40);
       }
 
       function showCurrentQuote() {
